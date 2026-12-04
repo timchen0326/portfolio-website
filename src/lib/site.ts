@@ -34,7 +34,7 @@ export const experience: Job[] = [
     href: "https://electionbuddy.com",
     period: "2025 – now",
     summary:
-      "I run the automation layer that connects billing, accounting, sales and election services. I moved every finance automation from QuickBooks Online to NetSuite, scripted a cleanup of about 75,000 historical receipts, shipped fixes to the main Ruby codebase and mentored our new automation intern.",
+      "I build and run the automations that connect billing, accounting, sales and election services. I rebuilt our finance automations for the move from QuickBooks Online to NetSuite, contributed fixes to the main Ruby codebase and mentored a new automation intern.",
     project: "electionbuddy",
   },
   {
