@@ -21,13 +21,10 @@ export default async function Home() {
           className="size-16 rounded-full object-cover"
         />
         <h1 className="mt-8 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-          I build the glue between the tools people already use.
+          {site.name}
         </h1>
         <p className="mt-5 max-w-xl leading-relaxed text-pretty text-muted">
-          I&apos;m Tim, a software developer at ElectionBuddy. I write integrations and automations
-          that keep finance, sales and support systems in sync. On my own time I build small things
-          for my Garmin watch, from sport-tracking apps to serverless relays. I studied mathematics
-          at the University of Toronto, so data work is never far away.
+          Software developer at ElectionBuddy, based in the {site.location}.
         </p>
         <div className="mt-8 flex flex-wrap gap-3 text-sm">
           <a
