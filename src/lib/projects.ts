@@ -8,6 +8,12 @@ import remarkRehype from "remark-rehype";
 import rehypeSlug from "rehype-slug";
 import rehypeShiki from "@shikijs/rehype";
 import rehypeStringify from "rehype-stringify";
+import { withBase } from "./base-path";
+
+// Markdown uses root-relative paths like /files/x.pdf; add the site base path.
+function prefixUrls(html: string) {
+  return html.replace(/(src|href)="(\/(?!\/)[^"]*)"/g, (_, attr, url) => `${attr}="${withBase(url)}"`);
+}
 
 const CONTENT_DIR = path.join(process.cwd(), "content", "projects");
 
@@ -95,7 +101,7 @@ export async function getProject(slug: string): Promise<Project | null> {
         .use(rehypeStringify)
         .process(content),
     );
-    return { ...toMeta(slug, data), html };
+    return { ...toMeta(slug, data), html: prefixUrls(html) };
   } catch (err) {
     if ((err as NodeJS.ErrnoException).code === "ENOENT") return null;
     throw err;

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ProjectCard } from "@/components/project-card";
 import { Section } from "@/components/section";
 import { getProjects } from "@/lib/projects";
+import { withBase } from "@/lib/base-path";
 import { experience, site } from "@/lib/site";
 
 export default async function Home() {
@@ -12,7 +13,7 @@ export default async function Home() {
     <>
       <section>
         <Image
-          src="/images/tim.webp"
+          src={withBase("/images/tim.webp")}
           alt="Portrait of Tim Chen"
           width={64}
           height={64}

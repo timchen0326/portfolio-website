@@ -1,12 +1,12 @@
 # Tim Chen — portfolio
 
-Source for [weitingchen.com](https://weitingchen.com). Built with Next.js (App Router, static export) and Tailwind CSS v4, deployed to GitHub Pages by GitHub Actions.
+Source for [timchen0326.github.io/portfolio-website](https://timchen0326.github.io/portfolio-website/). Built with Next.js (App Router, static export) and Tailwind CSS v4, deployed to GitHub Pages by GitHub Actions.
 
 ## Develop
 
 ```bash
 npm install
-npm run dev     # http://localhost:3000
+npm run dev     # http://localhost:3000/portfolio-website
 npm run build   # static site in out/
 npm run lint
 ```
@@ -48,7 +48,9 @@ The build fails with a clear message if a required field is missing or the categ
 
 Pushing to `main` runs `.github/workflows/deploy.yml`, which lints, builds and publishes `out/` to GitHub Pages. Pull requests get the same lint and build as a check.
 
-One-time setup: in the repo's **Settings → Pages**, set **Source** to **GitHub Actions**. The custom domain stays configured there.
+One-time setup: in the repo's **Settings → Pages**, set **Source** to **GitHub Actions**.
+
+The site lives under the `/portfolio-website` subpath, set in `src/lib/base-path.ts`. `<Link>` adds it automatically; plain `<a>` tags and image `src` values go through `withBase()`, and root-relative links in Markdown are prefixed at build time. If you move to a custom domain, set `basePath` to `""`.
 
 ## Stack
 
