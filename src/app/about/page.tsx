@@ -7,13 +7,6 @@ export const metadata: Metadata = {
   description: "Background, skills and coursework of Tim Chen, software developer.",
 };
 
-const brewing = [
-  { label: "Grinder", value: "Baratza Encore" },
-  { label: "Kettle", value: "BALMUDA The Kettle" },
-  { label: "Brewers", value: "Hario V60, AeroPress" },
-  { label: "Roasters I've loved", value: "Glitch Coffee and Koffee Mameya, Tokyo" },
-];
-
 export default function AboutPage() {
   return (
     <>
@@ -32,7 +25,7 @@ export default function AboutPage() {
         </p>
         <p>
           I have strong ties to Taiwan and speak English and Mandarin. Away from the keyboard
-          I play golf, basketball and badminton, go bouldering, and brew pour-over coffee.
+          I play golf, basketball and badminton, and go bouldering.
         </p>
       </div>
 
@@ -80,17 +73,6 @@ export default function AboutPage() {
             </details>
           ))}
         </div>
-      </Section>
-
-      <Section title="Off the clock: coffee">
-        <dl className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
-          {brewing.map((b) => (
-            <div key={b.label} className="bg-card px-5 py-4">
-              <dt className="text-xs text-muted">{b.label}</dt>
-              <dd className="mt-1 text-sm">{b.value}</dd>
-            </div>
-          ))}
-        </dl>
       </Section>
     </>
   );
