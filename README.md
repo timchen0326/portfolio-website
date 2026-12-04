@@ -1,82 +1,60 @@
-# Tim Chen — Portfolio Website
+# Tim Chen — portfolio
 
-Personal portfolio and data analysis showcase built with [Quarto](https://quarto.org/) and hosted at [weitingchen.com](https://weitingchen.com).
+Source for [weitingchen.com](https://weitingchen.com). Built with Next.js (App Router, static export) and Tailwind CSS v4, deployed to GitHub Pages by GitHub Actions.
 
-## Project Structure
-
-```
-portfolio-website/
-├── index.qmd                   # Homepage (must stay at root)
-├── _quarto.yml                 # Site config, navbar, theme
-├── pages/
-│   ├── courses.qmd             # University of Toronto coursework
-│   └── coffee.qmd              # Coffee hobby page
-├── projects/
-│   ├── student-analysis.qmd    # Student habits & academic performance (Python/ML)
-│   ├── ml-challenge.qmd        # ML challenge project
-│   ├── toronto-crime-analysis.qmd
-│   ├── toronto-shelter-analysis.qmd
-│   ├── bike-theft-analysis.qmd
-│   ├── imdb-analysis.qmd
-│   ├── mayohr-intern.qmd       # MAYOHR internship report
-│   ├── traffic-collision-analysis.qmd
-│   └── us-presidential-election.qmd
-├── assets/
-│   ├── css/                    # Global and page-specific stylesheets
-│   ├── data/                   # Raw datasets used in analyses
-│   ├── images/                 # Photos and graphics
-│   └── pdfs/                   # Resume and project report PDFs
-├── tests/                      # pytest test suite (see Testing below)
-└── docs/                       # Generated site output (GitHub Pages)
-```
-
-## Prerequisites
-
-- [Quarto 1.7+](https://quarto.org/docs/get-started/)
-- Python 3.10+ with `pandas`, `numpy`, `matplotlib`, `seaborn`, `scikit-learn`
-- R (optional, for R-based analyses)
-
-## Local Development
+## Develop
 
 ```bash
-# Preview with live reload
-quarto preview
-
-# Full render to docs/
-quarto render
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # static site in out/
+npm run lint
 ```
 
-## Testing
+## Add or edit a project
 
-```bash
-pip install -r tests/requirements.txt
-pytest tests/ -v
+Each project is one Markdown file in `content/projects/`. The file name becomes the URL (`/projects/<file-name>/`).
+
+```markdown
+---
+title: "Project name"
+category: "Engineering"   # Engineering | Work | Machine learning | Statistical modelling | Data analysis
+date: "2026-11-30"
+summary: "One or two sentences shown on cards and at the top of the page."
+tags: ["TypeScript", "Cloudflare Workers"]
+featured: true            # show on the home page (first four by order)
+order: 1                  # lower comes first
+links: [{"label": "Code", "href": "https://github.com/..."}]
+---
+
+## Write-up in Markdown
+
+Tables, code blocks with syntax highlighting and images (from `public/`) all work.
 ```
 
-Tests cover:
-- **Source organization** — no loose QMD files in root, all pages and projects present
-- **Asset presence** — CSS, data, images, PDFs all in correct locations
-- **Built site** — all 12 HTML pages rendered, search index and sitemap present
-- **HTML validity** — titles, nav, closing tags, no unrendered template placeholders
-- **Link integrity** — no broken local hrefs, external profile links present
+The build fails with a clear message if a required field is missing or the category is unknown.
 
-> Run `quarto render` before running tests that check `docs/`.
+## Where things live
 
-## Deployment
+| Path | What |
+|---|---|
+| `src/app/` | Routes: home, `/projects`, `/projects/[slug]`, `/about` |
+| `src/components/` | Header, theme toggle, project card and filter |
+| `src/lib/site.ts` | Name, links, experience, skills and coursework |
+| `src/lib/projects.ts` | Reads and renders the Markdown content |
+| `public/` | Photo, resume, report PDFs, figures |
 
-The `docs/` folder is published via GitHub Pages. After rendering:
+## Deploy
 
-```bash
-git add docs/
-git commit -m "chore: rebuild site"
-git push
-```
+Pushing to `main` runs `.github/workflows/deploy.yml`, which lints, builds and publishes `out/` to GitHub Pages. Pull requests get the same lint and build as a check.
+
+One-time setup: in the repo's **Settings → Pages**, set **Source** to **GitHub Actions**. The custom domain stays configured there.
 
 ## Stack
 
-| Tool | Purpose |
-|------|---------|
-| Quarto | Static site generation |
-| Bootstrap (cosmo) | Theme |
-| Python | Data analysis (pandas, sklearn, matplotlib) |
-| GitHub Pages | Hosting via `docs/` output |
+- Next.js 16 with `output: "export"`: every page is pre-rendered HTML
+- React 19 `<ViewTransition>` for page-to-page title morphs
+- Tailwind CSS v4 with CSS-first `@theme` tokens and `@tailwindcss/typography`
+- Shiki for syntax highlighting at build time, in light and dark themes
+- CSS scroll-driven reveal animations, respecting reduced motion
+- Self-hosted Geist fonts via the `geist` package

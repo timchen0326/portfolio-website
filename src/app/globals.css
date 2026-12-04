@@ -1,0 +1,147 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Dark mode follows a `.dark` class on <html>, set before paint by the theme script. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-accent: var(--accent);
+}
+
+:root {
+  --bg: oklch(0.985 0.002 90);
+  --fg: oklch(0.21 0.006 60);
+  --muted: oklch(0.5 0.01 60);
+  --subtle: oklch(0.955 0.004 80);
+  --line: oklch(0.91 0.005 80);
+  --card: oklch(1 0 0);
+  --accent: oklch(0.55 0.15 255);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: oklch(0.17 0.004 60);
+  --fg: oklch(0.94 0.004 80);
+  --muted: oklch(0.68 0.008 70);
+  --subtle: oklch(0.22 0.005 60);
+  --line: oklch(0.28 0.006 60);
+  --card: oklch(0.2 0.005 60);
+  --accent: oklch(0.74 0.12 255);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    @apply bg-bg text-fg;
+    scroll-behavior: smooth;
+  }
+  ::selection {
+    background: color-mix(in oklch, var(--accent) 25%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* Long-form project write-ups */
+.prose {
+  --tw-prose-body: var(--fg);
+  --tw-prose-headings: var(--fg);
+  --tw-prose-lead: var(--muted);
+  --tw-prose-links: var(--accent);
+  --tw-prose-bold: var(--fg);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-bullets: var(--line);
+  --tw-prose-hr: var(--line);
+  --tw-prose-quotes: var(--fg);
+  --tw-prose-quote-borders: var(--line);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-code: var(--fg);
+  --tw-prose-pre-code: var(--fg);
+  --tw-prose-pre-bg: var(--subtle);
+  --tw-prose-th-borders: var(--line);
+  --tw-prose-td-borders: var(--line);
+}
+.prose :where(a) {
+  text-underline-offset: 3px;
+}
+.prose :where(pre) {
+  border: 1px solid var(--line);
+}
+.prose :where(img) {
+  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+  background: white;
+}
+.prose :where(table) {
+  display: block;
+  overflow-x: auto;
+}
+
+/* Shiki dual themes: colours come from CSS variables so they follow the theme toggle. */
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+}
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark);
+}
+
+/* View transitions between pages */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+}
+::view-transition-group(*) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Gentle reveal on scroll, CSS only */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Inline code: drop the plugin's literal backticks, use a soft chip instead */
+.prose :where(:not(pre) > code)::before,
+.prose :where(:not(pre) > code)::after {
+  content: none;
+}
+.prose :where(:not(pre) > code) {
+  background: var(--subtle);
+  border-radius: 0.3rem;
+  padding: 0.1rem 0.35rem;
+  font-weight: 500;
+}
