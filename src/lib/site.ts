@@ -1,6 +1,8 @@
+import { withBase } from "./base-path";
+
 export const site = {
   name: "Tim Chen",
-  url: "https://weitingchen.com",
+  url: "https://timchen0326.github.io/portfolio-website",
   role: "Software developer",
   location: "Vancouver area",
   description:
@@ -8,7 +10,7 @@ export const site = {
   email: "timchen0326ca@gmail.com",
   github: "https://github.com/timchen0326",
   linkedin: "https://www.linkedin.com/in/timchen0326/",
-  resume: "/files/resume.pdf",
+  resume: withBase("/files/resume.pdf"),
 };
 
 export const nav = [

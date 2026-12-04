@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
+import { withBase } from "@/lib/base-path";
 import { formatDate, getProject, getProjects } from "@/lib/projects";
 
 export const dynamicParams = false;
@@ -48,7 +49,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             {project.links.map((l) => (
               <a
                 key={l.href}
-                href={l.href}
+                href={withBase(l.href)}
                 className="rounded-full border border-line px-4 py-1.5 transition-colors hover:border-muted/60"
               >
                 {l.label} ↗
