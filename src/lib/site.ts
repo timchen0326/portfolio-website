@@ -34,7 +34,7 @@ export const experience: Job[] = [
     href: "https://electionbuddy.com",
     period: "2025 – now",
     summary:
-      "I build and maintain the automation layer between Zapier, Paperform, QuickBooks Online, Pipedrive, ClickUp, Proposify and Re:amaze, so finance, onboarding and admin teams do less by hand.",
+      "I build and run the automations that connect billing, accounting, sales and election services. I rebuilt our finance automations for the move from QuickBooks Online to NetSuite, contributed fixes to the main Ruby codebase and mentored a new automation intern.",
     project: "electionbuddy",
   },
   {

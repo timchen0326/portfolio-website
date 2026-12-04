@@ -1,96 +1,59 @@
 ---
-title: "Workflow automation at ElectionBuddy"
+title: "Automation and integrations at ElectionBuddy"
 category: "Work"
-date: "2025-08-01"
-summary: "Automations across finance, onboarding and admin: Zapier pipelines, Paperform, QuickBooks Online, Pipedrive and ClickUp integrations."
-tags: ["Zapier", "Python", "QuickBooks Online", "Paperform", "Pipedrive", "ClickUp"]
+date: "2025-08-25"
+summary: "Building and running the automation layer that connects billing, accounting, sales and election services, including moving finance automation from QuickBooks Online to NetSuite."
+tags: ["Zapier", "Python", "NetSuite", "QuickBooks Online", "Stripe", "Pipedrive", "ClickUp", "Ruby"]
 featured: true
 order: 3
+links: [{"label": "ElectionBuddy", "href": "https://electionbuddy.com"}]
 ---
 
 ## Overview
 
-This report highlights my contributions and growth as a **Junior Software Engineer** at **ElectionBuddy**, where I have been working since August 2025. My work has centered on designing and maintaining workflow automations, supporting cross-functional teams, and improving process reliability across the organization using tools like Zapier, QuickBooks Online, Paperform, and ClickUp.
+I joined ElectionBuddy, an online voting platform, in August 2025. I build and maintain the automations that connect the company's payment, accounting, sales, project management, forms and support tools, so teams spend less time on manual data entry.
 
-------------------------------------------------------------------------
+In practice that means designing new workflows when a team asks for one, keeping more than a hundred existing Zaps healthy, and tracing problems across several systems to find the root cause.
 
-## Role Overview & Key Themes
+## Highlights
 
-### 1. Workflow Automation & Process Improvements
+- **Accounting migration.** Rebuilt the company's finance automations (invoices, payments, credit memos and refunds) when we moved from QuickBooks Online to NetSuite, including running both systems in parallel during the transition.
+- **Historical data cleanup.** Wrote a script to backfill missing fields across years of historical sales records before the migration.
+- **Report generation from the API.** Built automations that pull election data from the ElectionBuddy API into formatted Google Docs, replacing reports the team used to assemble by hand.
+- **Contributions to the main codebase.** Shipped bug fixes and a payments improvement to the Ruby application, with tests.
+- **Mentoring.** Trained a new automation intern, from practice Zaps to owning live workflows.
 
-A core part of my role has been automating repetitive and error-prone processes for the Services, Onboarding, Finance, and Admin teams:
+## Finance and billing
 
-- Built and enhanced **Paperform** integrations for travel requests, billing workflows, and credit memo generation.
-- Developed and maintained **Zapier** automations to reduce manual work, optimize task quotas, and improve reliability across pipelines.
-- Addressed logic gaps in billing account creation flows and automated reminders for expiring credits.
-- Streamlined admin automations and improved error handling for edge cases in payment and invoice workflows.
+- **Credit and refund requests:** Paperform request forms with Slack approvals that create the accounting records automatically, plus reminders so sales reps can follow up before customer credits expire.
+- **Payments to accounting:** maintained the automations that turn online payments into customer records, invoices and receipts, and hardened them against edge cases.
+- **Reporting:** rebuilt the finance team's reports in NetSuite as shared saved searches and showed the team how to adjust them themselves.
 
-### 2. Cross-Team Collaboration
+## Election services operations
 
-I regularly collaborated with stakeholders across multiple teams to iterate quickly and deliver reliable solutions:
+- **Project approval workflow:** a chain across the proposal, CRM, project management, chat and support tools. A signed proposal sets up the project automatically, with the right tasks, tags and links.
+- **Project lifecycle:** automated debrief creation, time-budget tracking, onsite-event tasks and reminders.
+- **Documents and folders:** automations that create and organize project folders in Google Drive.
 
-- Worked alongside team members including Chelsea, Ryan, Henrique, and Michael to troubleshoot issues in **Pipedrive**, **QuickBooks Online**, and other integrated platforms.
-- Gathered feedback and rapidly iterated on forms and automations in response to team needs.
-- Supported onboarding and offboarding processes, ensuring smooth transitions and handoffs between teams.
+## Sales and support
 
-### 3. Technical Troubleshooting & Support
+- **Meeting notes to the CRM:** AI meeting summaries post to the matching contact in Pipedrive.
+- **AI lead intake:** an AI voice agent and a Gemini-powered event lead form that create and classify leads in the CRM.
+- **Support routing:** designed AI-based routing that sends incoming messages to the right team inbox.
+- **Renewals and onboarding:** renewal-deal automation, consultation-request intake and onboarding notifications.
 
-I handled a range of technical challenges requiring both analytical thinking and careful debugging:
+## Reliability and efficiency
 
-- Debugged **Zapier** paths, fixed API integration issues, and reconciled legacy vs. non-legacy automations.
-- Investigated and resolved integration issues with **Read.ai**, **QuickBooks Online**, and other third-party tools.
-- Supported urgent billing and account issues, ensuring data accuracy across interconnected systems.
+- **Leaner Zaps:** replaced chains of action steps with single Python code steps, cutting automation usage and making flows easier to maintain.
+- **Resilience:** recovered and replayed missed runs after third-party outages, and rebuilt integrations when vendors changed their APIs.
+- **Documentation:** documented how the automations work, both to support the accounting migration and so teammates can tell an automation bug from a change request.
 
-### 4. Documentation & Communication
+## Skills used
 
-Clear communication and documentation were essential to keeping stakeholders aligned:
-
-- Maintained detailed daily and weekly logs summarizing progress, blockers, and next steps.
-- Led live demos for updated forms and automations, clarifying manual vs. automated steps for non-technical team members.
-- Communicated technical limitations and solutions clearly to ensure transparency across teams.
-
-### 5. Continuous Learning & Growth
-
-I proactively sought out opportunities to grow and contribute beyond my immediate responsibilities:
-
-- Actively sought feedback and documented pain points for future optimization.
-- Explored new automation ideas including Slack engagement features and team notification workflows.
-- Contributed to brainstorming sessions for improving team efficiency and tool adoption.
-
-------------------------------------------------------------------------
-
-## Tools & Platforms
-
-| Tool / Platform             | How I Used It                                                                                                                                                            |
-|-----------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Zapier**                  | Core automation engine — built and maintained Zaps for onboarding, billing, credit memos, and notifications; managed task quotas and handled legacy vs. non-legacy flows |
-| **QuickBooks Online (QBO)** | Automated sales receipts and invoice handling; resolved tax automation discrepancies and synced transaction data                                                         |
-| **Paperform**               | Built custom forms for travel requests, billing, and credit memos; integrated forms into support modules                                                                 |
-| **ClickUp**                 | Project management and documentation — daily journaling, task tracking, AR report automation, and custom field management                                                |
-| **Slack**                   | Automated team notifications and birthday messages via Zapier integrations                                                                                               |
-| **Re:amaze**                | Managed customer support workflows, voicemail distribution, and integrated Paperform links into custom modules                                                           |
-| **Pipedrive**               | CRM automation — synced credit memo expiration dates, managed renewal deals, and updated deal statuses                                                                   |
-| **Stripe**                  | Automated self-service charges and created corresponding QBO sales receipts via Stripe metadata                                                                          |
-| **Read.ai**                 | Mapped integration issues for meeting summary automation and reporting workflows                                                                                         |
-
-------------------------------------------------------------------------
-
-## Impact Summary
-
-**Automation Champion** Played a key role in reducing manual work and improving process consistency across multiple teams. Delivered reliable automations that saved time and reduced errors for finance, onboarding, and admin workflows.
-
-**Problem Solver** Tackled technical and process challenges head-on — debugging integration issues, resolving API inconsistencies, and finding practical solutions in collaboration with colleagues.
-
-**Communicator** Maintained detailed documentation and provided proactive updates that kept projects on track and ensured all stakeholders remained informed throughout each initiative.
-
-**Team Player** Responded quickly to teammate feedback, supported colleagues during urgent situations, and contributed to a culture of continuous improvement across the organization.
-
-------------------------------------------------------------------------
-
-## References
-
-- [ElectionBuddy Website](https://electionbuddy.com)
-- [Zapier Documentation](https://zapier.com/help)
-- [QuickBooks Online](https://quickbooks.intuit.com)
-- [Paperform](https://paperform.co)
-- [ClickUp](https://clickup.com)
+| Area | Tools |
+|---|---|
+| Automation | Zapier (including Python code steps), Paperform, ClickUp automations |
+| Finance | Stripe, QuickBooks Online, NetSuite |
+| Sales and support | Pipedrive, Proposify, Re:amaze |
+| Engineering | Ruby, Docker, REST APIs |
+| AI | Gemini, AI voice agents, ClickUp AI agents |
