@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import { Section } from "@/components/section";
+import { pageMetadata } from "@/lib/metadata";
 import { courses, site, skills } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "Background, skills and coursework of Tim Chen, software developer.",
-};
+export const metadata = pageMetadata(
+  "About",
+  "Background, skills and coursework of Tim Chen, software developer.",
+  "/about/",
+);
 
 export default function AboutPage() {
   return (
@@ -14,14 +15,15 @@ export default function AboutPage() {
       <div className="mt-6 max-w-xl space-y-4 leading-relaxed text-muted">
         <p>
           I&apos;m Tim (Wei Ting) Chen, a software developer based in the {site.location}. At
-          ElectionBuddy I work on the automation layer: more than a hundred Zaps, Python code steps
-          and API integrations that move data between our CRM, accounting, forms, project management
-          and support tools.
+          ElectionBuddy I work on our online voting platform, a Ruby on Rails app. I started on the
+          automation side, looking after more than a hundred Zaps, Python code steps and API
+          integrations that move data between our CRM, accounting, forms, project management and
+          support tools.
         </p>
         <p>
           Before that I interned as a frontend engineer at MAYOHR, working in React and TypeScript.
-          I studied mathematics at the University of Toronto with a focus on probability and
-          statistics, which is where the data projects on this site come from.
+          I graduated from the University of Toronto in June 2026 with a degree in mathematics,
+          focused on probability and statistics, which is where the data projects on this site come from.
         </p>
         <p>
           I have strong ties to Taiwan and speak English and Mandarin. Away from the keyboard

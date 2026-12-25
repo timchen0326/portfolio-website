@@ -24,7 +24,8 @@ export default async function Home() {
           {site.name}
         </h1>
         <p className="mt-5 max-w-xl leading-relaxed text-pretty text-muted">
-          Software developer at ElectionBuddy, based in the {site.location}.
+          Software developer at ElectionBuddy, based in the {site.location}. I work on our online voting
+          platform, and build small tools that connect the apps and devices I use every day.
         </p>
         <div className="mt-8 flex flex-wrap gap-3 text-sm">
           <a

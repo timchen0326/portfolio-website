@@ -6,6 +6,7 @@ summary: "Shipped React and TypeScript features, role-based access, D3 org chart
 tags: ["TypeScript", "React", "Next.js", "Redux", "Flask"]
 featured: false
 order: 6
+links: [{"label": "Demo", "href": "https://timsplayland.vercel.app/projects/mayohr"}]
 ---
 
 ## Overview
