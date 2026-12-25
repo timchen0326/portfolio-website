@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import { ProjectCard } from "@/components/project-card";
 import { ProjectFilter } from "@/components/project-filter";
+import { pageMetadata } from "@/lib/metadata";
 import { CATEGORIES, getProjects } from "@/lib/projects";
 
-export const metadata: Metadata = {
-  title: "Projects",
-  description: "Engineering projects, work write-ups, machine learning and data analysis by Tim Chen.",
-};
+export const metadata = pageMetadata(
+  "Projects",
+  "Engineering projects, work write-ups, machine learning and data analysis by Tim Chen.",
+  "/projects/",
+);
 
 export default async function ProjectsPage() {
   const projects = await getProjects();

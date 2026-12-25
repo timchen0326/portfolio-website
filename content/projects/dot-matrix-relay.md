@@ -5,7 +5,7 @@ date: "2026-11-25"
 summary: "A free, self-hosted Cloudflare Worker that gives a Garmin watch face your next calendar event and latest Strava activity, without storing anything."
 tags: ["JavaScript", "Cloudflare Workers", "iCal", "Strava API", "OAuth"]
 featured: true
-order: 2
+order: 3
 links: [{"label": "Code", "href": "https://github.com/timchen0326/dot-matrix-relay"}]
 ---
 

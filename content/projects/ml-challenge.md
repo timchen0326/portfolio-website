@@ -4,8 +4,8 @@ category: "Machine learning"
 date: "2025-04-30"
 summary: "A hand-built multinomial Naive Bayes classifier that hit 87% on the held-out test set, deployed as a Streamlit app."
 tags: ["Python", "scikit-learn", "Naive Bayes", "Streamlit"]
-featured: true
-order: 4
+featured: false
+order: 5
 links: [{"label": "Live app", "href": "https://ml-challenge.streamlit.app/"}, {"label": "Code", "href": "https://github.com/timchen0326/ML-Challenge"}]
 ---
 

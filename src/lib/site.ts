@@ -6,7 +6,7 @@ export const site = {
   role: "Software developer",
   location: "Vancouver area",
   description:
-    "Tim Chen is a software developer who builds integrations, automations and small tools that connect the apps people already use.",
+    "Tim Chen is a software developer working on ElectionBuddy's online voting platform. He also builds integrations and small tools, from Garmin watch apps to a golf shot map.",
   email: "timchen0326ca@gmail.com",
   github: "https://github.com/timchen0326",
   linkedin: "https://www.linkedin.com/in/timchen0326/",
@@ -29,12 +29,12 @@ export type Job = {
 
 export const experience: Job[] = [
   {
-    role: "Junior Software Engineer",
+    role: "Junior Software Developer",
     company: "ElectionBuddy",
     href: "https://electionbuddy.com",
     period: "2025 – now",
     summary:
-      "I build and run the automations that connect billing, accounting, sales and election services. I rebuilt our finance automations for the move from QuickBooks Online to NetSuite, contributed fixes to the main Ruby codebase and mentored a new automation intern.",
+      "I ship fixes and improvements to the online voting platform, a Ruby on Rails app. Before that I ran the company's automations: I rebuilt our finance workflows for the move from QuickBooks Online to NetSuite and mentored a new automation intern.",
     project: "electionbuddy",
   },
   {
@@ -48,9 +48,9 @@ export const experience: Job[] = [
 ];
 
 export const skills: { group: string; items: string[] }[] = [
-  { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "SQL", "R", "Java", "Monkey C"] },
-  { group: "Web", items: ["React", "Next.js", "Tailwind CSS", "Node.js", "Flask", "REST APIs"] },
-  { group: "Integrations", items: ["Zapier", "Cloudflare Workers", "QuickBooks Online", "Pipedrive", "ClickUp", "Paperform", "Strava API"] },
+  { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "Ruby", "SQL", "R", "Java", "Monkey C"] },
+  { group: "Web", items: ["React", "Next.js", "Tailwind CSS", "Node.js", "Ruby on Rails", "Flask", "REST APIs"] },
+  { group: "Integrations", items: ["Zapier", "Cloudflare Workers", "NetSuite", "QuickBooks Online", "Stripe", "Pipedrive", "ClickUp", "Paperform", "Strava API"] },
   { group: "Data", items: ["pandas", "scikit-learn", "ggplot2", "Tableau", "Power BI"] },
 ];
 

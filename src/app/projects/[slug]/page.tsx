@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { withBase } from "@/lib/base-path";
+import { pageMetadata } from "@/lib/metadata";
 import { formatDate, getProject, getProjects } from "@/lib/projects";
 
 export const dynamicParams = false;
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
   const { slug } = await params;
   const project = await getProject(slug);
   if (!project) return {};
-  return { title: project.title, description: project.summary };
+  return pageMetadata(project.title, project.summary, `/projects/${slug}/`);
 }
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
