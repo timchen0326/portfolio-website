@@ -15,7 +15,7 @@ export default function AboutPage() {
       <div className="mt-6 max-w-xl space-y-4 leading-relaxed text-muted">
         <p>
           I&apos;m Tim (Wei Ting) Chen, a software developer based in the {site.location}. At
-          ElectionBuddy I work on our online voting platform, a Ruby on Rails app. I started on the
+          ElectionBuddy, an Edmonton company, I work remotely on our online voting platform, a Ruby on Rails app. I started on the
           automation side, looking after more than a hundred Zaps, Python code steps and API
           integrations that move data between our CRM, accounting, forms, project management and
           support tools.
